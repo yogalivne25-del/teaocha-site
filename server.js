@@ -15,6 +15,7 @@
  *   SMOOVE_LIST_CANCELLED      (לא חובה) מזהה רשימה: שיחה בוטלה
  *   SMOOVE_FIELDS              (לא חובה) JSON של שדות מותאמים, למשל {"goal":"i3","business":"i4"}
  *   CAL_WEBHOOK_SECRET         (מומלץ) הסוד שמגדירים ב-Webhook של Cal
+ *   SMOOVE_LIST_ARCH_WEBINAR   מזהה רשימה: וובינר אדריכלים ומעצבי פנים (עמוד /architects)
  */
 "use strict";
 
@@ -138,6 +139,7 @@ async function handleLead(req, res) {
   if (!d || typeof d !== "object") return json(res, 400, { ok: false });
   if (d.website) return json(res, 200, { ok: true }); /* בוט */
   if (d.track === "momentum") return handleMomentum(d, res);
+  if (d.track === "architects") return handleArchitects(d, res);
 
   const email = clean(d.email, 200);
   const phone = normalizePhone(d.phone);
@@ -167,6 +169,30 @@ async function handleLead(req, res) {
     return json(res, 200, { ok: true, skipped: !!r.skipped });
   } catch (e) {
     log("lead error:", e.message);
+    return json(res, 502, { ok: false });
+  }
+}
+
+/* ---------- וובינר אדריכלים ומעצבי פנים (עמוד /architects) ----------
+ * טלפון חובה (לתזכורות SMS), הסכמה לדיוור חובה. רשימה בסמוב: SMOOVE_LIST_ARCH_WEBINAR */
+async function handleArchitects(d, res) {
+  const email = clean(d.email, 200);
+  const phone = normalizePhone(d.phone);
+  const name = clean(d.name, 120);
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^0\d{8,9}$/.test(phone)) return json(res, 400, { ok: false, error: "invalid" });
+  if (d.marketing_consent !== "כן") return json(res, 400, { ok: false, error: "consent" });
+  const utm = new URLSearchParams(clean(d.utm, 400).replace(/^\?/, ""));
+  const fields = {
+    business: clean(d.role, 60),
+    source: ["architects", clean(d.page, 80)].filter(Boolean).join(" · "),
+    utm_source: utm.get("utm_source"), utm_campaign: utm.get("utm_campaign"), utm_medium: utm.get("utm_medium"),
+    status: "נרשם/ה לוובינר אדריכלים"
+  };
+  try {
+    const r = await smooveUpsert({ email, phone, name, subscribe: ids("SMOOVE_LIST_ARCH_WEBINAR"), fields });
+    return json(res, 200, { ok: true, skipped: !!r.skipped });
+  } catch (e) {
+    log("architects lead error:", e.message);
     return json(res, 502, { ok: false });
   }
 }
@@ -355,7 +381,7 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, {
           ok: true,
           smoove: !!env("SMOOVE_API_KEY"),
-          lists: { call: listId("SMOOVE_LIST_CALL"), community: listId("SMOOVE_LIST_COMMUNITY"), questionnaire: listId("SMOOVE_LIST_QUESTIONNAIRE"), booked: listId("SMOOVE_LIST_BOOKED"), cancelled: listId("SMOOVE_LIST_CANCELLED"), momentum: listId("SMOOVE_LIST_MOMENTUM"), momentumPaid: listId("SMOOVE_LIST_MOMENTUM_PAID"), momentumWebinar: listId("SMOOVE_LIST_MOMENTUM_WEBINAR") },
+          lists: { call: listId("SMOOVE_LIST_CALL"), community: listId("SMOOVE_LIST_COMMUNITY"), questionnaire: listId("SMOOVE_LIST_QUESTIONNAIRE"), booked: listId("SMOOVE_LIST_BOOKED"), cancelled: listId("SMOOVE_LIST_CANCELLED"), momentum: listId("SMOOVE_LIST_MOMENTUM"), momentumPaid: listId("SMOOVE_LIST_MOMENTUM_PAID"), momentumWebinar: listId("SMOOVE_LIST_MOMENTUM_WEBINAR"), architectsWebinar: listId("SMOOVE_LIST_ARCH_WEBINAR") },
           paypalVerify: !!(env("PAYPAL_CLIENT_ID") && env("PAYPAL_SECRET")),
           fields: Object.keys(fieldMap()),
           calSecret: !!env("CAL_WEBHOOK_SECRET"),
