@@ -181,6 +181,17 @@ footer a{color:var(--muted);margin:0 8px}
 #cookie p{margin:0;flex:1 1 260px}
 #cookie button{border:0;padding:9px 18px;font-weight:700;cursor:pointer;font-family:var(--sans)}
 #ckYes{background:var(--gold);color:var(--graphite)}#ckNo{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px var(--muted)}
+dialog#regModal{border:0;padding:0;background:transparent;max-width:760px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+dialog#regModal::backdrop{background:rgba(14,16,17,.82);backdrop-filter:blur(3px)}
+dialog#regModal .permit{box-shadow:0 0 0 10px rgba(198,161,91,.15)}
+.close-x{position:absolute;top:12px;left:14px;z-index:3;width:40px;height:40px;border:1px solid rgba(26,29,31,.3);background:var(--paper);font-size:22px;line-height:1;cursor:pointer;color:var(--ink);display:none}
+dialog .close-x{display:block}
+dialog .stamp{left:64px}
+.consent .req{color:#A8432A;font-weight:700}
+.consent-err{display:none;color:#A8432A;font-size:14px;margin:-16px 0 18px}
+.consent.bad + .consent-err{display:block}
+.gift{display:flex;gap:12px;align-items:flex-start;background:var(--concrete-2);border-right:3px solid var(--gold);padding:12px 16px;font-size:15px;margin:0 0 22px;color:#3E3A35}
+.gift b{color:var(--ink)}
 .sticky{position:fixed;bottom:0;right:0;left:0;background:var(--graphite);border-top:1px solid var(--gold);padding:12px 16px;display:none;z-index:40;text-align:center}
 .sticky .btn{width:100%;max-width:460px;padding:15px}
 
@@ -375,26 +386,33 @@ footer a{color:var(--muted);margin:0 8px}
 <section class="dark grid-bg" id="register">
 <div class="wrap">
 <div class="permit">
+<button type="button" class="close-x" id="regClose" aria-label="סגירה">×</button>
 <div class="stamp" id="stamp" aria-hidden="true">המקום<br>שמור</div>
 <form id="wbForm" novalidate>
 <div class="head"><h2>בקשה להשתתפות</h2><span class="when"><span class="js-date">יפורסם בקרוב</span>, <span class="js-time">20:00</span>, בזום</span></div>
 <div class="seats">חדר הזום מוגבל ל-100 משתתפים. ההרשמה נסגרת כשהוא מתמלא.</div>
+<div class="gift"><span aria-hidden="true">🎁</span><span><b>מיד עם ההרשמה:</b> בדיקת מצב קצרה, 12 שאלות שמראות איפה הסטודיו שלכם עומד היום ומה הדבר הראשון שכדאי לחזק.</span></div>
 <div class="field"><label for="fName">שם מלא</label><input id="fName" name="name" autocomplete="name"><div class="err">צריך שם מלא</div></div>
 <div class="field"><label for="fEmail">אימייל</label><input id="fEmail" name="email" type="email" dir="ltr" autocomplete="email"><div class="err">כתובת המייל לא תקינה</div></div>
 <div class="field"><label for="fPhone">טלפון נייד, לתזכורת ב-SMS</label><input id="fPhone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="05X-XXXXXXX"><div class="err">מספר הטלפון לא תקין</div></div>
 <div class="field"><label for="fRole">מה התפקיד שלך?</label>
 <select id="fRole" name="role"><option value="">לבחור</option><option>אדריכל/ית עצמאי/ת</option><option>מעצב/ת פנים עצמאי/ת</option><option>בעלים של משרד עם צוות</option><option>שכיר/ה במשרד</option><option>סטודנט/ית</option><option>אחר</option></select><div class="err">צריך לבחור</div></div>
 <label class="hp">אל תמלאו את השדה הזה<input name="website" tabindex="-1" autocomplete="off"></label>
-<label class="consent" id="wConsent"><input type="checkbox" name="marketing"> <span>אני מאשר/ת לקבל מתאוצה סטודיו מיילים והודעות SMS על הוובינר ותכנים שיווקיים. אפשר להסיר בכל עת. <a href="privacy.html" target="_blank" style="color:#7A5E2C">מדיניות פרטיות</a></span></label>
+<label class="consent" id="wConsent"><input type="checkbox" name="marketing" required aria-required="true"> <span><span class="req">*</span> אני מאשר/ת לקבל מתאוצה סטודיו מיילים והודעות SMS על הוובינר ותכנים שיווקיים. אפשר להסיר בכל עת. <a href="privacy.html" target="_blank" style="color:#7A5E2C">מדיניות פרטיות</a></span></label>
+<div class="consent-err">כדי להירשם צריך לאשר קבלת מיילים והודעות. כך יגיעו אליכם לינק הזום ובדיקת המצב.</div>
 <button class="btn" id="wBtn" type="submit">לשמור לי מקום, בחינם</button>
 <div class="note">הפרטים נשארים אצלנו. לא נשלח ספאם.</div>
 </form>
 <div id="done" hidden>
 <h3 id="doneTitle">המקום שלך שמור</h3>
 <p id="doneDate"></p>
+<p><b>המתנה שלך מוכנה:</b> בדיקת מצב של 4 דקות, שתראה לך איפה הסטודיו עומד היום. שלחנו אותה גם למייל.</p>
 <p>שלחנו אישור ל-<b id="doneEmail" dir="ltr"></b>. לא רואים אותו? בדקו בספאם או ב"קידומי מכירות" וסמנו "לא ספאם", כדי שלינק הזום יגיע.</p>
 <p id="zoomWrap" hidden>לינק הזום: <a id="zoomLink" target="_blank" rel="noopener" style="color:#7A5E2C"></a></p>
-<a class="btn" id="gcal" target="_blank" rel="noopener" hidden>להוסיף ליומן</a>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+<a class="btn" href="architects-checkup" target="_blank" rel="noopener">לבדיקת המצב שלי</a>
+<a class="btn btn-line" id="gcal" target="_blank" rel="noopener" hidden style="color:#7A5E2C;box-shadow:inset 0 0 0 1px #9C7A3C">להוסיף ליומן</a>
+</div>
 </div>
 </div>
 </div>
@@ -403,6 +421,8 @@ footer a{color:var(--muted);margin:0 8px}
 <footer>
 <div>© תאוצה סטודיו · <a href="privacy.html">פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">נגישות</a><a href="#" id="cookieLink">עוגיות</a></div>
 </footer>
+
+<dialog id="regModal" aria-label="הרשמה לוובינר"></dialog>
 
 <div class="sticky" id="sticky"><a href="#register" class="btn">לשמור מקום בוובינר, בחינם</a></div>
 
@@ -457,6 +477,19 @@ footer a{color:var(--muted);margin:0 8px}
     sticky.classList.toggle("on", window.scrollY > 600 && !(r.top < window.innerHeight && r.bottom > 0));
   }, { passive: true });
 
+  /* פופאפ: כל כפתור הרשמה פותח את הטופס בחלון */
+  var modal = document.getElementById("regModal"), permit = document.querySelector(".permit"), home = permit.parentNode;
+  function openReg(e) {
+    if (!modal.showModal) return;            /* דפדפן ישן: גלילה רגילה לטופס */
+    e.preventDefault();
+    modal.appendChild(permit); modal.showModal();
+    setTimeout(function () { var f = document.getElementById("fName"); if (f && document.getElementById("done").hidden) f.focus(); }, 50);
+  }
+  document.querySelectorAll('a[href="#register"]').forEach(function (a) { a.addEventListener("click", openReg); });
+  modal.addEventListener("close", function () { home.appendChild(permit); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+  document.getElementById("regClose").onclick = function () { modal.close(); };
+
   var form = document.getElementById("wbForm"), btn = document.getElementById("wBtn");
   function setBad(el, bad) { var f = el.closest(".field"); if (f) f.classList.toggle("bad", bad); }
   form.addEventListener("submit", function (e) {
@@ -485,7 +518,7 @@ footer a{color:var(--muted);margin:0 8px}
         var cal = document.getElementById("gcal"); cal.href = gcal(); cal.hidden = false;
       }
       if (W.ZOOM_URL) { var z = document.getElementById("zoomLink"); z.href = W.ZOOM_URL; z.textContent = W.ZOOM_URL; document.getElementById("zoomWrap").hidden = false; }
-      document.querySelector(".permit").scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!modal.open) permit.scrollIntoView({ behavior: "smooth", block: "center" }); else modal.scrollTop = 0;
     }
     try { fetch(C.LEAD_ENDPOINT || "/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }).then(show, show); } catch (err) { show(); }
     setTimeout(show, 4000);
