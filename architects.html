@@ -48,6 +48,11 @@ p{margin:0 0 1em}
 .btn-line{background:transparent;color:var(--gold-lt);box-shadow:inset 0 0 0 1px var(--gold)}
 .btn-line:hover{background:rgba(198,161,91,.12);color:var(--gold-lt)}
 .note{font-size:15px;color:var(--muted);margin-top:12px}
+.scarce{font-size:15px;color:#CFCAC0;margin-top:14px;line-height:1.5}
+.scarce b{color:var(--gold-lt);font-weight:700}
+.permit .scarce{text-align:center;color:#4A463F}
+.permit .scarce b{color:#7A5E2C}
+.sticky .scarce{font-size:13px;margin-top:6px}
 
 .grid-bg{background-image:
   linear-gradient(rgba(198,161,91,.07) 1px,transparent 1px),
@@ -228,15 +233,15 @@ dialog .stamp{left:64px}
 <div class="wrap">
 <header class="top">
 <div class="brand"><img src="images/logo-mark.svg" alt="" width="34" height="34">תאוצה <small>סטודיו</small></div>
-<a href="#register" class="btn btn-line header-cta" style="padding:12px 24px;font-size:16px">לשמור מקום בוובינר</a>
+<a href="#register" class="btn btn-line header-cta" style="padding:12px 24px;font-size:16px">אני בפנים, שמרו לי מקום!</a>
 </header>
 
 <div class="hero-inner">
 <div>
 <h1><span class="gold-text">הפרויקט הבא שלך</span><span class="line2">לא צריך לחכות להמלצה.</span></h1>
 <p class="lede">וובינר חי וחינמי לאדריכלים ומעצבי פנים: איך בונים מערכת שמביאה לקוחות פרטיים כל חודש, בלי לרדוף ובלי להוריד מחירים.</p>
-<div class="cta-row"><a href="#register" class="btn">לשמור לי מקום, בחינם</a></div>
-<div class="note">בלי עלות. לינק הזום נשלח במייל וב-SMS.</div>
+<div class="cta-row"><a href="#register" class="btn">אני בפנים, שמרו לי מקום!</a></div>
+<div class="scarce"><b>100 מקומות בלבד</b> · ערב מקצועי ומאורגן, סגור לאדריכלים ומעצבי פנים</div>
 </div>
 
 <div class="titleblock" aria-label="פרטי הוובינר">
@@ -330,7 +335,7 @@ dialog .stamp{left:64px}
 <div><span class="min">דקה 35</span><h3>איך הלקוח בוחר בכם לפני שהוא משווה מחירים</h3><p>הצעד שהופך פנייה קרה לפגישת ייעוץ, ופגישה לפרויקט חתום.</p></div>
 </div>
 <div class="bonus"><b>בונוס</b><span>למי שנשאר עד הסוף: איך מוצאים שותפים שמפנים אליכם פרויקטים (קבלנים, מתווכים, ספקים ויזמים), ואיך שומרים על הקשר איתם לאורך שנים.</span></div>
-<div style="margin-top:40px"><a href="#register" class="btn">אני רוצה להיות שם</a></div>
+<div style="margin-top:40px"><a href="#register" class="btn">אני בפנים, שמרו לי מקום!</a><div class="scarce"><b>100 מקומות בלבד</b> · ערב מקצועי ומאורגן, סגור לאדריכלים ומעצבי פנים</div></div>
 </div>
 </section>
 
@@ -400,8 +405,9 @@ dialog .stamp{left:64px}
 <label class="hp">אל תמלאו את השדה הזה<input name="website" tabindex="-1" autocomplete="off"></label>
 <label class="consent" id="wConsent"><input type="checkbox" name="marketing" required aria-required="true"> <span><span class="req">*</span> אני מאשר/ת לקבל מתאוצה סטודיו מיילים והודעות SMS על הוובינר ותכנים שיווקיים. אפשר להסיר בכל עת. <a href="privacy.html" target="_blank" style="color:#7A5E2C">מדיניות פרטיות</a></span></label>
 <div class="consent-err">כדי להירשם צריך לאשר קבלת מיילים והודעות. כך יגיעו אליכם לינק הזום ובדיקת המצב.</div>
-<button class="btn" id="wBtn" type="submit">לשמור לי מקום, בחינם</button>
-<div class="note">הפרטים נשארים אצלנו. לא נשלח ספאם.</div>
+<button class="btn" id="wBtn" type="submit">אני בפנים, שמרו לי מקום!</button>
+<div class="scarce"><b>100 מקומות בלבד</b> · ערב מקצועי ומאורגן, סגור לאדריכלים ומעצבי פנים</div>
+<div class="note" style="margin-top:6px">הפרטים נשארים אצלנו. לא נשלח ספאם.</div>
 </form>
 <div id="done" hidden>
 <h3 id="doneTitle">המקום שלך שמור</h3>
@@ -424,7 +430,7 @@ dialog .stamp{left:64px}
 
 <dialog id="regModal" aria-label="הרשמה לוובינר"></dialog>
 
-<div class="sticky" id="sticky"><a href="#register" class="btn">לשמור מקום בוובינר, בחינם</a></div>
+<div class="sticky" id="sticky"><a href="#register" class="btn">אני בפנים, שמרו לי מקום!</a><div class="scarce"><b>100 מקומות בלבד</b> · ערב מקצועי ומאורגן, סגור לאדריכלים ומעצבי פנים</div></div>
 
 <div id="cookie" role="dialog" aria-label="עוגיות">
 <p>אנחנו משתמשים בעוגיות (כולל הפיקסל של Meta) כדי למדוד את הפרסום. אפשר לאשר או לסרב.</p>
