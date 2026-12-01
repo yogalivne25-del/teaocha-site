@@ -17,7 +17,11 @@
 <meta property="og:title" content="וובינר חינמי לאדריכלים ומעצבי פנים: הפרויקט הבא שלך לא צריך לחכות להמלצה">
 <meta property="og:description" content="שלישי 15.12, 20:00, בזום. איך בונים מערכת שמביאה לקוחות פרטיים כל חודש.">
 <meta property="og:url" content="https://www.teocha.com/architects">
-<meta property="og:image" content="https://www.teocha.com/images/og.jpg">
+<meta property="og:image" content="https://www.teocha.com/images/arch/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="images/arch/hero.webp">
 <script src="assets/config.js"></script>
 <style>
 :root{
@@ -58,6 +62,16 @@ header.top{position:relative;z-index:2;display:flex;justify-content:space-betwee
 .brand small{font-family:var(--sans);font-weight:400;font-size:15px;color:var(--muted)}
 
 .hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(198,161,91,.25)}
+.hero-photo{position:absolute;inset:0;background:linear-gradient(180deg,#1A1D1F 0%,#1A1D1F 36%,rgba(26,29,31,.55) 62%,rgba(26,29,31,.15) 100%),url(images/arch/hero.webp) center bottom/100% auto no-repeat;background-color:#1A1D1F;opacity:0;animation:fade 1.8s 2.6s forwards}
+.hero .wrap{position:relative}
+.band{margin:64px 0 0;height:400px;overflow:hidden;border:1px solid rgba(26,29,31,.25)}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.desk-bg{background:linear-gradient(rgba(26,29,31,.84),rgba(26,29,31,.92)),url(images/arch/desk.webp) center/cover no-repeat}
+.love{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:linear-gradient(90deg,rgba(26,29,31,.95) 0%,rgba(26,29,31,.7) 30%,rgba(26,29,31,0) 58%),linear-gradient(0deg,rgba(26,29,31,.75) 0%,rgba(26,29,31,0) 40%),url(images/arch/love.webp) 62% center/cover no-repeat;padding:96px 0}
+.love .wrap{width:100%}
+.love-text{max-width:500px;margin-right:auto}
+.love-text p.big{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,50px);line-height:1.2;margin:0 0 18px}
+.love-text p{color:#D8D2C6}
 .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding:40px 0 0}
 .hero h1{font-size:clamp(46px,6.4vw,92px);font-weight:500;letter-spacing:-1px;margin:0 0 26px}
 .hero h1 .line2{display:block;font-weight:300}
@@ -84,7 +98,7 @@ header.top{position:relative;z-index:2;display:flex;justify-content:space-betwee
 .draw text,.draw .fade{opacity:0;animation:fade .8s 2.4s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.draw .s{animation:none;stroke-dashoffset:0}.draw text,.draw .fade{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.draw .s{animation:none;stroke-dashoffset:0}.draw text,.draw .fade,.hero-photo{animation:none;opacity:1}}
 
 section{padding:110px 0}
 .light{background:var(--concrete);color:var(--ink)}
@@ -187,6 +201,9 @@ footer a{color:var(--muted);margin:0 8px}
   .stamp.on{display:flex}
   #done{padding-left:0}
   .header-cta{display:none}
+  .band{height:260px;margin-top:40px}
+  .love{min-height:88vh;background:linear-gradient(0deg,rgba(26,29,31,.96) 0%,rgba(26,29,31,.75) 38%,rgba(26,29,31,0) 70%),url(images/arch/love.webp) 66% center/cover no-repeat}
+  .hero-photo{background:linear-gradient(180deg,#1A1D1F 0%,rgba(26,29,31,.92) 55%,rgba(26,29,31,.4) 100%),url(images/arch/hero.webp) 40% bottom/cover no-repeat}
   .sticky.on{display:block}
   body{padding-bottom:76px}
 }
@@ -195,6 +212,7 @@ footer a{color:var(--muted);margin:0 8px}
 <body>
 
 <div class="hero grid-bg">
+<div class="hero-photo" aria-hidden="true"></div>
 <div class="wrap">
 <header class="top">
 <div class="brand"><img src="images/logo-mark.svg" alt="" width="34" height="34">תאוצה <small>סטודיו</small></div>
@@ -275,10 +293,11 @@ footer a{color:var(--muted);margin:0 8px}
 <li>לא בוחרים פרויקטים. לוקחים מה שמגיע</li>
 </ul>
 </div>
+<figure class="band"><img src="images/arch/found.webp" alt="יסודות בטון וברזל בשקיעה" loading="lazy" width="1400" height="764"></figure>
 </div>
 </section>
 
-<section class="dark grid-bg">
+<section class="dark desk-bg">
 <div class="wrap">
 <div class="sheet"><span class="tag">חתך</span><span class="name">מה שהמשרדים המלאים יודעים</span></div>
 <p class="quote">תיק עבודות מראה מה עשיתם.<br><span class="gold-text">מערכת שיווק גורמת ללקוח הנכון לבחור בכם.</span></p>
@@ -342,6 +361,13 @@ footer a{color:var(--muted);margin:0 8px}
 <details><summary>מה אם לא אוכל להגיע בשידור החי?</summary><p>תירשמו בכל זאת. נשלח הקלטה לנרשמים, אבל הבונוס והשאלות בזמן אמת שמורים למי שמגיע.</p></details>
 </div>
 </div>
+</section>
+
+<section class="love dark" aria-label="הבית שבניתם">
+<div class="wrap"><div class="love-text">
+<p class="big">בסוף, כל שרטוט הוא <span class="gold-text">בית שמישהו יאהב.</span></p>
+<p style="margin:0">זה מה שאתם בונים. בואו נדאג שיותר אנשים כאלה ימצאו אתכם.</p>
+</div></div>
 </section>
 
 <section class="dark grid-bg" id="register">
