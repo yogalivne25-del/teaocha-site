@@ -402,6 +402,8 @@ dialog .stamp{left:64px}
 <div class="field"><label for="fPhone">טלפון נייד, לתזכורת ב-SMS</label><input id="fPhone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="05X-XXXXXXX"><div class="err">מספר הטלפון לא תקין</div></div>
 <div class="field"><label for="fRole">מה התפקיד שלך?</label>
 <select id="fRole" name="role"><option value="">לבחור</option><option>אדריכל/ית עצמאי/ת</option><option>מעצב/ת פנים עצמאי/ת</option><option>בעלים של משרד עם צוות</option><option>שכיר/ה במשרד</option><option>סטודנט/ית</option><option>אחר</option></select><div class="err">צריך לבחור</div></div>
+<div class="field"><label for="fYears">כמה שנים אתם בתחום?</label>
+<select id="fYears" name="years"><option value="">לבחור</option><option>פחות משנתיים</option><option>2–5 שנים</option><option>6–10 שנים</option><option>יותר מ-10 שנים</option></select><div class="err">צריך לבחור</div></div>
 <label class="hp">אל תמלאו את השדה הזה<input name="website" tabindex="-1" autocomplete="off"></label>
 <label class="consent" id="wConsent"><input type="checkbox" name="marketing" required aria-required="true"> <span><span class="req">*</span> אני מאשר/ת לקבל מתאוצה סטודיו מיילים והודעות SMS על הוובינר ותכנים שיווקיים. אפשר להסיר בכל עת. <a href="privacy.html" target="_blank" style="color:#7A5E2C">מדיניות פרטיות</a></span></label>
 <div class="consent-err">כדי להירשם צריך לאשר קבלת מיילים והודעות. כך יגיעו אליכם לינק הזום ובדיקת המצב.</div>
@@ -507,10 +509,11 @@ dialog .stamp{left:64px}
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); setBad(el.email, !emailOk); ok = ok && emailOk;
     var phoneOk = /^0\d{8,9}$/.test(nPhone); setBad(el.phone, !phoneOk); ok = ok && phoneOk;
     setBad(el.role, !role); ok = ok && !!role;
+    var years = el.years.value; setBad(el.years, !years); ok = ok && !!years;
     var consentOk = el.marketing.checked; document.getElementById("wConsent").classList.toggle("bad", !consentOk); ok = ok && consentOk;
     if (!ok) { var first = form.querySelector(".bad input, .bad select"); if (first) first.focus(); return; }
     btn.disabled = true; btn.textContent = "רגע אחד…";
-    var lead = { track: "architects", page: "architects-webinar", name: name, email: email, phone: nPhone, role: role, marketing_consent: "כן", website: el.website.value, utm: location.search };
+    var lead = { track: "architects", page: "architects-webinar", name: name, email: email, phone: nPhone, role: role, years: years, marketing_consent: "כן", website: el.website.value, utm: location.search };
     var done = false;
     function show() {
       if (done) return; done = true;

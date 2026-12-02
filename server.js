@@ -183,7 +183,7 @@ async function handleArchitects(d, res) {
   if (d.marketing_consent !== "כן") return json(res, 400, { ok: false, error: "consent" });
   const utm = new URLSearchParams(clean(d.utm, 400).replace(/^\?/, ""));
   const fields = {
-    business: clean(d.role, 60),
+    business: [clean(d.role, 60), clean(d.years, 30)].filter(Boolean).join(" · "),
     source: ["architects", clean(d.page, 80)].filter(Boolean).join(" · "),
     utm_source: utm.get("utm_source"), utm_campaign: utm.get("utm_campaign"), utm_medium: utm.get("utm_medium"),
     status: "נרשם/ה לוובינר אדריכלים"
