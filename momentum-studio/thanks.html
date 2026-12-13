@@ -112,14 +112,26 @@ h1 span{color:#EA6C4D}
 
   /* after booking: show the personal WhatsApp button */
   var wa = (C.MOMENTUM_WHATSAPP || "").replace(/\D/g, "");
-  Cal.ns["momentum-call"]("on", { action: "bookingSuccessful", callback: function (e) {
+  /* find a value anywhere in Cal's booking payload (its shape differs between versions) */
+  function dig(o, keys, depth) {
+    if (!o || typeof o !== "object" || depth > 5) return "";
+    for (var k in o) { if (keys.indexOf(k) > -1 && typeof o[k] === "string" && o[k]) return o[k]; }
+    for (var k2 in o) { var v = dig(o[k2], keys, depth + 1); if (v) return v; }
+    return "";
+  }
+  var shown = false;
+  function onBooked(e) {
+    if (shown) return; shown = true;
+    var data = (e && e.detail && e.detail.data) || {};
     track("Schedule", { content_name: "Momentum call" });
     var when = "";
     try {
-      var st = e && e.detail && e.detail.data && (e.detail.data.date || (e.detail.data.booking && e.detail.data.booking.startTime));
-      if (st) when = " for " + new Date(st).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+      var st = dig(data, ["startTime", "start", "date"], 0);
+      var d = st ? new Date(st) : null;
+      if (d && !isNaN(d)) when = " for " + d.toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
     } catch (err) {}
-    var msg = "Hi Yuval, it's " + (first || "me") + ". I booked our Momentum call" + when + " and I have a question: ";
+    if (!first) { var nm = dig(data, ["name", "attendeeName"], 0); if (nm && nm.indexOf("@") < 0) first = nm.split(" ")[0]; }
+    var msg = "Hi Yuval, " + (first ? "it's " + first + ". " : "") + "I booked our Momentum call" + when + " and I have a question: ";
     var btn = document.getElementById("waBtn");
     if (wa) { btn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg); btn.addEventListener("click", function () { track("Contact", { content_name: "Momentum WhatsApp question" }); }); }
     else btn.style.display = "none";
@@ -128,7 +140,9 @@ h1 span{color:#EA6C4D}
     document.getElementById("stepNow").className = "done"; document.getElementById("stepNow").textContent = "✓ Time picked";
     document.getElementById("stepLast").className = "now";
     window.scrollTo({ top: 0, behavior: "smooth" });
-  } });
+  }
+  Cal.ns["momentum-call"]("on", { action: "bookingSuccessfulV2", callback: onBooked });
+  Cal.ns["momentum-call"]("on", { action: "bookingSuccessful", callback: onBooked });
 })();
 </script>
 </body>
