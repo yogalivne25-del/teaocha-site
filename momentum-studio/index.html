@@ -184,6 +184,7 @@ footer a{color:var(--muted)}
 .call-card li b{font:900 22px Rubik,sans-serif;color:#14B8A6;min-width:22px}
 .call-card li strong{display:block;color:#fff;font-family:Rubik,sans-serif}
 .call-note{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:15px;color:#D9CFC4}
+.field[hidden]{display:none}
 .field textarea{border:1.5px solid #D8CFC4;border-radius:14px;padding:12px 16px;font:400 15px Heebo,sans-serif;color:var(--ink);min-height:90px;resize:vertical}
 .field textarea:focus{border-color:var(--coral-d);outline:none;box-shadow:0 0 0 3px rgba(234,108,77,.2)}
 .field.bad textarea{border-color:#B3261E}
@@ -398,7 +399,16 @@ footer a{color:var(--muted)}
 <option value="">Choose one</option>
 <option>Psychotherapist / Psychologist / Counsellor</option><option>Hypnotherapist / NLP</option><option>Couples / Relationship Coach</option><option>Life / Business Coach</option><option>Breathwork / Yoga / Meditation</option><option>Body &amp; Energy Work (massage, Reiki, sophrology)</option><option>Naturopath / Nutritionist</option><option>Other</option>
 </select><span class="err">Please choose one.</span></div>
-<div class="field"><label for="c-challenge">What would you most like to change in your practice?</label><textarea id="c-challenge" name="challenge" maxlength="400" placeholder="For example: I want 5 more clients a month, without relying only on referrals." required></textarea><span class="err">A sentence is enough. It helps me prepare.</span></div>
+<div class="field"><label for="c-challenge">What would you most like to change in your practice?</label>
+<select id="c-challenge" name="challenge" required>
+<option value="">Choose one</option>
+<option>More new clients every month</option>
+<option>A steady calendar, not busy months and quiet months</option>
+<option>Less reliance on referrals and word of mouth</option>
+<option>Clients who value my work and my fees</option>
+<option value="other">Something else</option>
+</select><span class="err">Please choose one.</span></div>
+<div class="field" id="otherWrap" hidden><label for="c-other">Tell me in a sentence</label><input id="c-other" name="challengeOther" maxlength="200"><span class="err">A sentence is enough. It helps me prepare.</span></div>
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="field" id="callConsent">
 <label class="check"><input type="checkbox" name="consent" required><span>I agree to receive emails and WhatsApp messages from Momentum Studio about my call and the program, and I accept the <a href="terms.html#privacy" target="_blank" rel="noopener">privacy notice</a>. You can unsubscribe anytime.</span></label>
@@ -645,6 +655,11 @@ We use a small analytics cookie (Meta Pixel) to understand which ads bring thera
   /* ---------- Call funnel: details → book on Cal.com ---------- */
   var cForm = document.getElementById("callForm"), cBtn = document.getElementById("callBtn");
   function bad(el, b) { var f = el.closest(".field"); if (f) f.classList.toggle("bad", b); }
+  cForm.elements.challenge.addEventListener("change", function () {
+    var w = document.getElementById("otherWrap"); w.hidden = this.value !== "other";
+    if (!w.hidden) document.getElementById("c-other").focus();
+  });
+  cForm.querySelectorAll("input, select").forEach(function (x) { x.addEventListener("input", function () { var f = x.closest(".field"); if (f) f.classList.remove("bad"); }); x.addEventListener("change", function () { var f = x.closest(".field"); if (f) f.classList.remove("bad"); }); });
   cForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var el = cForm.elements, ok = true;
@@ -654,7 +669,8 @@ We use a small analytics cookie (Meta Pixel) to understand which ads bring thera
     var pOk = phone.replace(/[^\d]/g, "").length >= 8; bad(el.phone, !pOk); ok = ok && pOk;
     bad(el.country, !el.country.value); ok = ok && !!el.country.value;
     bad(el.practice, !el.practice.value); ok = ok && !!el.practice.value;
-    var ch = el.challenge.value.trim(); bad(el.challenge, ch.length < 3); ok = ok && ch.length >= 3;
+    var ch = el.challenge.value; bad(el.challenge, !ch); ok = ok && !!ch;
+    if (ch === "other") { ch = el.challengeOther.value.trim(); bad(el.challengeOther, ch.length < 3); ok = ok && ch.length >= 3; }
     var cOk = el.consent.checked; document.getElementById("callConsent").classList.toggle("bad", !cOk); ok = ok && cOk;
     if (!ok) { var first = cForm.querySelector(".bad input, .bad select, .bad textarea"); if (first) first.focus(); return; }
     cBtn.disabled = true; cBtn.textContent = "One moment…";
