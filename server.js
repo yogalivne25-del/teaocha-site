@@ -16,6 +16,7 @@
  *   SMOOVE_FIELDS              (לא חובה) JSON של שדות מותאמים, למשל {"goal":"i3","business":"i4"}
  *   CAL_WEBHOOK_SECRET         (מומלץ) הסוד שמגדירים ב-Webhook של Cal
  *   SMOOVE_LIST_MOMENTUM_CALL  מזהה רשימה: Momentum – ביקשו שיחה אישית (עמוד /momentum-studio)
+ *   SMOOVE_LIST_MOMENTUM_BOOKED מזהה רשימה: Momentum – קבעו שיחה (מגיע מ-Cal.com, אירוע שהשם שלו כולל momentum)
  *   SMOOVE_LIST_ARCH_WEBINAR   מזהה רשימה: וובינר אדריכלים ומעצבי פנים (עמוד /architects)
  */
 "use strict";
@@ -346,7 +347,20 @@ async function handleCal(req, res) {
 
   let sub = [], unsub = [], status = "";
   const when = calDate(p.startTime);
-  if (type === "BOOKING_CREATED" || type === "BOOKING_RESCHEDULED") {
+  /* Momentum (אנגלית): אירוע Cal שהסלאג או הכותרת שלו כוללים "momentum" עובר לרשימות נפרדות, לא לרצפים בעברית */
+  const isMomentum = /momentum/i.test([p.type, p.eventTitle, p.title].filter(Boolean).join(" "));
+  if (isMomentum) {
+    if (type === "BOOKING_CREATED" || type === "BOOKING_RESCHEDULED") {
+      sub = ids("SMOOVE_LIST_MOMENTUM_BOOKED"); unsub = ids("SMOOVE_LIST_MOMENTUM_CALL"); status = "Momentum: call booked";
+      if (type === "BOOKING_RESCHEDULED" && sub.length) {
+        try { await smooveUpsert({ email, phone, name, unsubscribe: sub }); } catch (e) { log("cal momentum resched pre-step:", e.message); }
+      }
+    } else if (type === "BOOKING_CANCELLED") {
+      sub = ids("SMOOVE_LIST_MOMENTUM_CALL"); unsub = ids("SMOOVE_LIST_MOMENTUM_BOOKED"); status = "Momentum: call cancelled";
+    } else {
+      return json(res, 200, { ok: true, ignored: type });
+    }
+  } else if (type === "BOOKING_CREATED" || type === "BOOKING_RESCHEDULED") {
     /* נקבעה שיחה: נכנס/ת לרשימת "נקבעה שיחה" ויוצא/ת מכל רצפי הנדנוד */
     sub = ids("SMOOVE_LIST_BOOKED"); unsub = leadLists.concat(ids("SMOOVE_LIST_CANCELLED")); status = "נקבעה שיחה";
     /* בהזזה: יוצאים ונכנסים מחדש כדי שהתזכורות ייבנו לפי המועד החדש */
@@ -383,7 +397,7 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, {
           ok: true,
           smoove: !!env("SMOOVE_API_KEY"),
-          lists: { call: listId("SMOOVE_LIST_CALL"), community: listId("SMOOVE_LIST_COMMUNITY"), questionnaire: listId("SMOOVE_LIST_QUESTIONNAIRE"), booked: listId("SMOOVE_LIST_BOOKED"), cancelled: listId("SMOOVE_LIST_CANCELLED"), momentum: listId("SMOOVE_LIST_MOMENTUM"), momentumPaid: listId("SMOOVE_LIST_MOMENTUM_PAID"), momentumWebinar: listId("SMOOVE_LIST_MOMENTUM_WEBINAR"), architectsWebinar: listId("SMOOVE_LIST_ARCH_WEBINAR") },
+          lists: { call: listId("SMOOVE_LIST_CALL"), community: listId("SMOOVE_LIST_COMMUNITY"), questionnaire: listId("SMOOVE_LIST_QUESTIONNAIRE"), booked: listId("SMOOVE_LIST_BOOKED"), cancelled: listId("SMOOVE_LIST_CANCELLED"), momentum: listId("SMOOVE_LIST_MOMENTUM"), momentumPaid: listId("SMOOVE_LIST_MOMENTUM_PAID"), momentumWebinar: listId("SMOOVE_LIST_MOMENTUM_WEBINAR"), architectsWebinar: listId("SMOOVE_LIST_ARCH_WEBINAR"), momentumCall: listId("SMOOVE_LIST_MOMENTUM_CALL"), momentumBooked: listId("SMOOVE_LIST_MOMENTUM_BOOKED") },
           paypalVerify: !!(env("PAYPAL_CLIENT_ID") && env("PAYPAL_SECRET")),
           fields: Object.keys(fieldMap()),
           calSecret: !!env("CAL_WEBHOOK_SECRET"),
