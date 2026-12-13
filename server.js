@@ -15,6 +15,7 @@
  *   SMOOVE_LIST_CANCELLED      (לא חובה) מזהה רשימה: שיחה בוטלה
  *   SMOOVE_FIELDS              (לא חובה) JSON של שדות מותאמים, למשל {"goal":"i3","business":"i4"}
  *   CAL_WEBHOOK_SECRET         (מומלץ) הסוד שמגדירים ב-Webhook של Cal
+ *   SMOOVE_LIST_MOMENTUM_CALL  מזהה רשימה: Momentum – ביקשו שיחה אישית (עמוד /momentum-studio)
  *   SMOOVE_LIST_ARCH_WEBINAR   מזהה רשימה: וובינר אדריכלים ומעצבי פנים (עמוד /architects)
  */
 "use strict";
@@ -211,11 +212,12 @@ async function handleMomentum(d, res) {
     country: clean(d.country, 60),
     source: ["momentum", clean(d.page, 80)].filter(Boolean).join(" · "),
     utm_source: utm.get("utm_source"), utm_campaign: utm.get("utm_campaign"), utm_medium: utm.get("utm_medium"),
-    status: d.page === "momentum-webinar" ? "Momentum: webinar registered" : "Momentum: registered, payment pending"
+    status: d.page === "momentum-webinar" ? "Momentum: webinar registered" : d.page === "momentum-call" ? "Momentum: call requested" : "Momentum: registered, payment pending"
   };
+  if (d.page === "momentum-call") fields.business = [clean(d.practice, 60), clean(d.challenge, 300)].filter(Boolean).join(" · ");
   try {
     const r = await smooveUpsert({
-      email, phone, name, subscribe: ids(d.page === "momentum-webinar" ? "SMOOVE_LIST_MOMENTUM_WEBINAR" : "SMOOVE_LIST_MOMENTUM"), fields,
+      email, phone, name, subscribe: ids(d.page === "momentum-webinar" ? "SMOOVE_LIST_MOMENTUM_WEBINAR" : d.page === "momentum-call" ? "SMOOVE_LIST_MOMENTUM_CALL" : "SMOOVE_LIST_MOMENTUM"), fields,
       consent: d.marketing_consent === "yes"
     });
     if (d.page === "momentum-webinar") momentumMail.sendWebinarEmails({ email, name }).catch((e) => log("webinar mail error:", e.message));

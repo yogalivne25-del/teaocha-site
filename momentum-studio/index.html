@@ -175,6 +175,20 @@ footer a{color:var(--muted)}
 @media (max-width:640px){.wa-float{bottom:84px;right:14px;width:54px;height:54px}}
 /* sticky mobile cta */
 .sticky{display:none}
+#join{display:none}
+#join.open{display:block}
+.call-card{background:var(--ink);color:var(--cream);border-radius:30px;padding:44px}
+.call-card h3{font:800 30px/1.15 Rubik,sans-serif;margin:0 0 18px}
+.call-card ol{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:16px}
+.call-card li{display:flex;gap:14px;font-size:16px;color:#E6DED4}
+.call-card li b{font:900 22px Rubik,sans-serif;color:#14B8A6;min-width:22px}
+.call-card li strong{display:block;color:#fff;font-family:Rubik,sans-serif}
+.call-note{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:15px;color:#D9CFC4}
+.field textarea{border:1.5px solid #D8CFC4;border-radius:14px;padding:12px 16px;font:400 15px Heebo,sans-serif;color:var(--ink);min-height:90px;resize:vertical}
+.field textarea:focus{border-color:var(--coral-d);outline:none;box-shadow:0 0 0 3px rgba(234,108,77,.2)}
+.field.bad textarea{border-color:#B3261E}
+.book-step h3{font:800 28px/1.15 Rubik,sans-serif;margin:0 0 10px}
+.book-step .btn{width:100%;text-align:center;margin:18px 0 10px}
 /* cookie */
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:var(--ink);color:var(--cream);border-radius:20px;padding:20px 22px;z-index:60;display:none;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:13px}
 .cookie.show{display:block}
@@ -218,7 +232,7 @@ footer a{color:var(--muted)}
 <div class="wrap">
 <header class="top">
 <a class="brand" href="./"><img src="../images/logo-mark.svg" alt="" width="44" height="44"><span><b>Momentum Studio</b><small>BY TEOCHA GROUP</small></span></a>
-<a class="btn" href="#join">Reserve my place</a>
+<a class="btn" href="#call">Book a free practice call</a>
 </header>
 </div>
 
@@ -231,8 +245,8 @@ footer a{color:var(--muted)}
 <p class="lede">Today, more than ever, you can bring clients to your practice yourself. Simply, elegantly, in your own voice.</p>
 <p class="lede">And here is the little secret of therapy practices: once your marketing is set up properly, it keeps working, with far less effort than you imagine.</p>
 <div class="hero-cta">
-<a class="btn" href="#join">Reserve my place</a>
-<p class="price-note"><b>€79/month</b> for 3 months · 14-day full refund</p>
+<a class="btn" href="#call">Book a free practice call</a>
+<p class="price-note"><b>Free 20-minute call</b> · see if Momentum fits your practice</p>
 </div>
 </div>
 <div class="hero-art">
@@ -354,6 +368,56 @@ footer a{color:var(--muted)}
 </div>
 </section>
 
+<section id="call">
+<div class="wrap join">
+<div class="call-card">
+<p class="eyebrow" style="color:#14B8A6">Free · 20 minutes · Zoom</p>
+<h3>A personal call about your practice</h3>
+<ol>
+<li><b>1</b><span><strong>We look at where you are</strong>How clients find you today, what works, and what keeps your calendar from filling up.</span></li>
+<li><b>2</b><span><strong>You leave with one clear next step</strong>Something you can do this month, whether or not you join.</span></li>
+<li><b>3</b><span><strong>If Momentum fits, you'll get a personal invitation</strong>With the details, the start date and a place in the group. No pressure, ever.</span></li>
+</ol>
+<p class="call-note">The program is small on purpose: one group of therapists, live with me every week. The call is how we make sure it's the right fit for both of us.</p>
+</div>
+
+<form class="form" id="callForm" novalidate>
+<h3>Book your free call</h3>
+<p class="eyebrow" style="margin-bottom:8px">Step 1 of 2</p>
+<p>A few details so I can prepare for you. Then you pick a time that suits you.</p>
+<div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
+<div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+<div class="field"><label for="c-phone">WhatsApp number</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78" required><span class="err">Please enter your WhatsApp number, with the country code.</span></div>
+<div class="field"><label for="c-country">Country</label>
+<select id="c-country" name="country" required>
+<option value="">Choose your country</option>
+<option>France</option><option>Belgium</option><option>Switzerland</option><option>Luxembourg</option><option>Germany</option><option>Netherlands</option><option>Spain</option><option>Italy</option><option>Portugal</option><option>Austria</option><option>Ireland</option><option>United Kingdom</option><option>Other</option>
+</select><span class="err">Please choose your country.</span></div>
+<div class="field"><label for="c-practice">What kind of therapy do you offer?</label>
+<select id="c-practice" name="practice" required>
+<option value="">Choose one</option>
+<option>Psychotherapy / psychology</option><option>Hypnotherapy</option><option>Sophrology</option><option>Coaching</option><option>Body or energy work</option><option>Other</option>
+</select><span class="err">Please choose one.</span></div>
+<div class="field"><label for="c-challenge">What would you most like to change in your practice?</label><textarea id="c-challenge" name="challenge" maxlength="400" placeholder="For example: I want 5 more clients a month, without relying only on referrals." required></textarea><span class="err">A sentence is enough. It helps me prepare.</span></div>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="field" id="callConsent">
+<label class="check"><input type="checkbox" name="consent" required><span>I agree to receive emails and WhatsApp messages from Momentum Studio about my call and the program, and I accept the <a href="terms.html#privacy" target="_blank" rel="noopener">privacy notice</a>. You can unsubscribe anytime.</span></label>
+<span class="err">Please agree so we can send you the call details.</span>
+</div>
+<button class="btn" type="submit" id="callBtn">Continue to choose a time</button>
+<p class="small">Free, 20 minutes, on Zoom. No sales pressure.</p>
+</form>
+
+<div class="form book-step" id="bookStep" hidden>
+<p class="eyebrow">Step 2 of 2</p>
+<h3 id="bookTitle">Now pick a time</h3>
+<p>The calendar opens in a new tab, in your own time zone. Your name and email are already filled in.</p>
+<a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Choose a time for my call</a>
+<p class="small">Once you book, you'll get a confirmation email with the Zoom link. Can't find a time that works? <a class="js-wa" href="#" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
+</div>
+</div>
+</section>
+
 <section id="join">
 <div class="wrap join">
 <div class="price-card">
@@ -423,6 +487,7 @@ footer a{color:var(--muted)}
 <div class="wrap">
 <div class="sec-head"><p class="eyebrow">Questions</p><h2>Before you join</h2></div>
 <div class="faq">
+<details><summary>What happens on the free call?</summary><p>We spend 20 minutes on Zoom looking at your practice: how clients find you today and what is holding your calendar back. You leave with one clear next step. If Momentum is a good fit, I send you a personal invitation to join. If it is not, I will tell you honestly.</p></details>
 <details><summary>Do I need to be good with technology?</summary><p>Not at all. We build everything step by step, together, and every session is recorded so you can go back to it.</p></details>
 <details><summary>Do I need a website already?</summary><p>No. In week 3 we build your practice website together: one clear, elegant page that explains who you help and makes booking easy. If you already have a site, we make it work harder for you.</p></details>
 <details><summary>How much ad budget do I need?</summary><p>You can start small. We set a test budget that fits you and only grow what works. Ad budget is paid directly to Meta or Google and is not included in the price.</p></details>
@@ -445,7 +510,7 @@ footer a{color:var(--muted)}
 <div class="wrap">
 <h2>Your future clients are already looking for you. <span>Let's help them find you.</span></h2>
 <p class="lede">3 months. A method that stays with you. And a practice that fills, gently.</p>
-<a class="btn" href="#join">Reserve my place</a>
+<a class="btn" href="#call">Book a free practice call</a>
 </div>
 </section>
 </main>
@@ -458,7 +523,7 @@ footer a{color:var(--muted)}
 </footer>
 
 <a class="wa-float js-wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path transform="translate(7.2 7.2) scale(0.4)" fill="#fff" stroke="none" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-<div class="sticky"><a class="btn" href="#join">Reserve my place · €79/month</a></div>
+<div class="sticky"><a class="btn" href="#call">Book a free 20-minute call</a></div>
 
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookie preferences">
 We use a small analytics cookie (Meta Pixel) to understand which ads bring therapists here. Only with your permission. <a href="terms.html#privacy">Privacy</a>
@@ -569,6 +634,50 @@ We use a small analytics cookie (Meta Pixel) to understand which ads bring thera
       document.head.appendChild(so);
     }
   }
+
+  /* ---------- Private enrolment link: ?enroll=1 opens the payment section ---------- */
+  var joinSec = document.getElementById("join");
+  if (/[?&]enroll=1/.test(location.search)) {
+    joinSec.classList.add("open");
+    setTimeout(function () { joinSec.scrollIntoView({ behavior: "smooth" }); }, 300);
+  }
+
+  /* ---------- Call funnel: details → book on Cal.com ---------- */
+  var cForm = document.getElementById("callForm"), cBtn = document.getElementById("callBtn");
+  function bad(el, b) { var f = el.closest(".field"); if (f) f.classList.toggle("bad", b); }
+  cForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = cForm.elements, ok = true;
+    var name = el.name.value.trim(), email = el.email.value.trim(), phone = el.phone.value.trim();
+    bad(el.name, name.length < 2); ok = ok && name.length >= 2;
+    var eOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); bad(el.email, !eOk); ok = ok && eOk;
+    var pOk = phone.replace(/[^\d]/g, "").length >= 8; bad(el.phone, !pOk); ok = ok && pOk;
+    bad(el.country, !el.country.value); ok = ok && !!el.country.value;
+    bad(el.practice, !el.practice.value); ok = ok && !!el.practice.value;
+    var ch = el.challenge.value.trim(); bad(el.challenge, ch.length < 3); ok = ok && ch.length >= 3;
+    var cOk = el.consent.checked; document.getElementById("callConsent").classList.toggle("bad", !cOk); ok = ok && cOk;
+    if (!ok) { var first = cForm.querySelector(".bad input, .bad select, .bad textarea"); if (first) first.focus(); return; }
+    cBtn.disabled = true; cBtn.textContent = "One moment…";
+    var lead = {
+      track: "momentum", page: "momentum-call", name: name, email: email, phone: phone, country: el.country.value,
+      practice: el.practice.value, challenge: ch, terms: "yes", marketing_consent: "yes", website: el.website.value, utm: location.search
+    };
+    var done = false;
+    function next() {
+      if (done) return; done = true;
+      track("Lead", { content_name: "Momentum call" });
+      var base = C.MOMENTUM_CALL_URL || C.CALENDAR_URL || "";
+      var url = base ? base + (base.indexOf("?") < 0 ? "?" : "&") + "name=" + encodeURIComponent(name) + "&email=" + encodeURIComponent(email) : "";
+      var b = document.getElementById("bookBtn");
+      if (url) { b.href = url; b.addEventListener("click", function () { track("Schedule", { content_name: "Momentum call" }); }); }
+      else { b.textContent = "We'll message you to set a time"; b.removeAttribute("href"); }
+      document.getElementById("bookTitle").textContent = "Thank you, " + name.split(" ")[0] + ". Now pick a time";
+      cForm.hidden = true; var st = document.getElementById("bookStep"); st.hidden = false;
+      st.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    try { fetch(C.LEAD_ENDPOINT || "/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }).then(next, next); } catch (err) { next(); }
+    setTimeout(next, 4000);
+  });
 
   /* ---------- Registration → payment ---------- */
   var form = document.getElementById("joinForm");

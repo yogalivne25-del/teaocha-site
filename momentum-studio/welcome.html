@@ -36,6 +36,7 @@ a{color:#C4502F}
 <p class="lede">Thank you for trusting us with your practice. Here is what happens next.</p>
 <ol>
 <li><b>1</b><span><strong>Check your inbox</strong>Your payment receipt is on its way. Within 24 hours you will also receive a welcome email with your Zoom link and the session schedule.</span></li>
+<li class="js-group" hidden><b>★</b><span><strong>Join the group on WhatsApp</strong>This is where we share session links, reminders and wins between sessions. <a class="js-group-link" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px">Join the Momentum group</a></span></li>
 <li><b>2</b><span><strong>Save the date</strong>We open once 10 therapists have joined. The start date and a calendar invite come by email, in Central European Time.</span></li>
 <li><b>3</b><span><strong>Bring one question</strong>Before the first session, think about this: who is the one client you would love to see more of? We start right there.</span></li>
 </ol>
@@ -44,6 +45,10 @@ a{color:#C4502F}
 <script>
 (function () {
   var C = window.TAUTZA_CONFIG || {};
+  if (C.MOMENTUM_WHATSAPP_GROUP) {
+    var g = document.querySelector(".js-group"); g.hidden = false; g.style.display = "flex";
+    document.querySelector(".js-group-link").href = C.MOMENTUM_WHATSAPP_GROUP;
+  }
   var consent = null; try { consent = localStorage.getItem("momentum_cookie"); } catch (e) {}
   if (consent !== "yes" || !C.META_PIXEL_ID) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
