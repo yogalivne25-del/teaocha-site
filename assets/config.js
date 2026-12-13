@@ -47,7 +47,7 @@ window.TAUTZA_CONFIG = {
     ZOOM_URL: ""           // לינק הזום – מוצג בעמוד התודה אם מוגדר
   },
   // Momentum: לינק לשיחת היכרות באנגלית ב-Cal.com (ריק = משתמש ב-CALENDAR_URL)
-  MOMENTUM_CALL_URL: "",
+  MOMENTUM_CALL_URL: "https://cal.com/teocha-studio-ynztcn/momentum-call",
   // Momentum: לינק הזמנה לקבוצת הוואטסאפ של המשתתפים. מוצג בעמוד ברוכים הבאים אחרי תשלום
   MOMENTUM_WHATSAPP_GROUP: "",
   // וואטסאפ אישי לעמוד Momentum בלבד (לא משפיע על שאר האתר)
