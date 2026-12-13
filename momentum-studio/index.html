@@ -687,15 +687,8 @@ We use a small analytics cookie (Meta Pixel) to understand which ads bring thera
     function next() {
       if (done) return; done = true;
       track("Lead", { content_name: "Momentum call" });
-      var base = C.MOMENTUM_CALL_URL || C.CALENDAR_URL || "";
-      var url = base ? base + (base.indexOf("?") < 0 ? "?" : "&") + "name=" + encodeURIComponent(name) + "&email=" + encodeURIComponent(email) : "";
-      var b = document.getElementById("bookBtn");
-      if (url) b.href = url;
-      document.querySelector("#call .join").classList.add("booking");
-      loadCal(name, email, phone);
-      document.getElementById("bookTitle").textContent = "Thank you, " + name.split(" ")[0] + ". Now pick a time";
-      cForm.hidden = true; var st = document.getElementById("bookStep"); st.hidden = false;
-      st.scrollIntoView({ behavior: "smooth", block: "center" });
+      try { sessionStorage.setItem("momentum_lead", JSON.stringify({ name: name, email: email })); } catch (e) {}
+      setTimeout(function () { location.href = "thanks.html"; }, 350);
     }
     mailLead("ביקש/ה שיחה", lead);
     try { fetch(C.LEAD_ENDPOINT || "/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }).then(next, next); } catch (err) { next(); }
@@ -707,7 +700,7 @@ We use a small analytics cookie (Meta Pixel) to understand which ads bring thera
     if (!C.LEAD_EMAIL) return;
     try {
       fetch("https://formsubmit.co/ajax/" + C.LEAD_EMAIL, {
-        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        method: "POST", keepalive: true, headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           _subject: "Momentum: " + kind + " | " + d.name, _template: "table", _captcha: "false",
           "סוג": kind, "שם": d.name, "אימייל": d.email, "וואטסאפ": d.phone || "לא צוין", "מדינה": d.country || "",
