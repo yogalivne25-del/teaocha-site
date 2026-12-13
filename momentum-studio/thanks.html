@@ -36,6 +36,8 @@ h1 span{color:#EA6C4D}
 .booked p{color:#D9CFC4;max-width:560px;margin:0 auto 22px}
 .wa-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:16px 30px;border-radius:999px}
 .wa-btn:hover{background:#1EBE5A;color:#fff}
+.booked .q{color:#FAF6F0;font-size:17px;margin:0 auto 6px}
+.booked .q a{color:#5EEAD4;font-weight:700}
 .booked .note{font-size:14px;margin-top:18px;color:#B9AFA4}
 #cookie{position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;margin:0 auto;background:#24201D;color:#FAF6F0;border-radius:18px;padding:14px 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;z-index:50}
 #cookie.show{display:flex}
@@ -48,7 +50,7 @@ h1 span{color:#EA6C4D}
 <body>
 <header class="top"><img src="../images/logo-mark.svg" alt=""><div><b>Momentum Studio</b><small>BY TEOCHA GROUP</small></div></header>
 <main class="box">
-<div class="steps"><span class="done">✓ Your details</span><span class="now" id="stepNow">2. Pick a time</span><span id="stepLast">3. Say hi</span></div>
+<div class="steps"><span class="done">✓ Your details</span><span class="now" id="stepNow">2. Pick a time</span><span id="stepLast">3. See you on Zoom</span></div>
 
 <div id="pick">
 <h1 id="title">Thank you. <span>Now pick a time.</span></h1>
@@ -59,8 +61,8 @@ h1 span{color:#EA6C4D}
 
 <section class="booked" id="booked" aria-live="polite">
 <h2>You're booked. <span>See you soon!</span></h2>
-<p>Your confirmation and Zoom link are on their way to your inbox. One last thing: send me a quick hello on WhatsApp, so we're already connected before the call.</p>
-<a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Say hi to Yuval on WhatsApp</a>
+<p>Your confirmation and Zoom link are on their way to your inbox.</p>
+<p class="q">Have a question before the call? <a id="waBtn" href="#" target="_blank" rel="noopener">Message me on WhatsApp</a>.</p>
 <p class="note">Before we talk, think about one question: who is the client you'd love to see more of?</p>
 </section>
 </main>
@@ -117,9 +119,9 @@ h1 span{color:#EA6C4D}
       var st = e && e.detail && e.detail.data && (e.detail.data.date || (e.detail.data.booking && e.detail.data.booking.startTime));
       if (st) when = " for " + new Date(st).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
     } catch (err) {}
-    var msg = "Hi Yuval, it's " + (first || "me") + ". I just booked our Momentum call" + when + ". Looking forward to it!";
+    var msg = "Hi Yuval, it's " + (first || "me") + ". I booked our Momentum call" + when + " and I have a question: ";
     var btn = document.getElementById("waBtn");
-    if (wa) { btn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg); btn.addEventListener("click", function () { track("Contact", { content_name: "Momentum WhatsApp after booking" }); }); }
+    if (wa) { btn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg); btn.addEventListener("click", function () { track("Contact", { content_name: "Momentum WhatsApp question" }); }); }
     else btn.style.display = "none";
     document.getElementById("pick").style.display = "none";
     document.getElementById("booked").classList.add("show");
