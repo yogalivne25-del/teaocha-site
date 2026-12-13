@@ -125,6 +125,11 @@ async function smooveUpsert({ email, phone, name, subscribe = [], unsubscribe = 
       signal: ctrl.signal
     });
     const text = await r.text();
+    if (!r.ok && r.status < 500 && body.cellPhone && !body._retried) {
+      /* e.g. the phone already belongs to another contact – save the lead without the phone rather than lose it */
+      log("smoove: rejected with phone, retrying without it", body.email, r.status, text.slice(0, 300));
+      return smooveUpsert({ email, phone: "", name, subscribe, unsubscribe, fields: Object.assign({}, fields, { phone_note: phone }), consent });
+    }
     if (!r.ok) throw new Error("smoove " + r.status + " " + text.slice(0, 300));
     log("smoove: ok", body.email, "sub", subscribe, "unsub", unsubscribe);
     return { ok: true };
