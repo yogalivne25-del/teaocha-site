@@ -354,6 +354,7 @@ async function handleCal(req, res) {
   const when = calDate(p.startTime);
   /* Momentum (אנגלית): אירוע Cal שהסלאג או הכותרת שלו כוללים "momentum" עובר לרשימות נפרדות, לא לרצפים בעברית */
   const isMomentum = /momentum/i.test([p.type, p.eventTitle, p.title].filter(Boolean).join(" "));
+  log("cal: received", type, "momentum=" + isMomentum, email, "|", [p.type, p.eventTitle, p.title].filter(Boolean).join(" / "));
   if (isMomentum) {
     if (type === "BOOKING_CREATED" || type === "BOOKING_RESCHEDULED") {
       sub = ids("SMOOVE_LIST_MOMENTUM_BOOKED"); unsub = ids("SMOOVE_LIST_MOMENTUM_CALL"); status = "Momentum: call booked";
